@@ -1,3 +1,37 @@
+qubes-gpg-split (2.0.88-1) unstable; urgency=medium
+
+  [ Simon Gaiser ]
+  * Fix Evolution tests
+
+  [ Marek Marczykowski-Górecki ]
+  * tests: apply dogtail patch
+
+  [ Simon Gaiser ]
+  * Make the "signed_only" Thunderbird test actually signed only
+  * Fix Thunderbird tests
+
+  [ Marek Marczykowski-Górecki ]
+  * tests: fix sending signed but not encrypted emails
+
+  [ hippalectryon ]
+  * Allow --ignore-time-conflict with --verify
+
+  [ Marek Marczykowski-Górecki ]
+  * tests: cleanup Thunderbird tests
+  * tests: add search_cutoff_count context manager to thunderbird tests
+  * tests: Make Thunderbird tests work with dogtail 2.x too
+  * tests: update Evolution tests to work with dogtail 2.x
+
+  [ hippalectryon ]
+  * tests: backdate test keys on every template, not only Whonix
+  * tests: skip whonix-gateway and pin Whonix clocks in mail client
+    tests
+
+  [ Simon Gaiser ]
+  * Fix OOB write in process_in
+
+ -- Marek Marczykowski-Górecki <marmarek@invisiblethingslab.com>  Mon, 30 Nov 2026 21:01:27 +0100
+
 qubes-gpg-split (2.0.87-1) unstable; urgency=medium
 
   * tests: update how file chooser is searched
