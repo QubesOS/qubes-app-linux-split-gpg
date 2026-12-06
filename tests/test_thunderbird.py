@@ -510,7 +510,11 @@ def receive_message(tb, signed=False, encrypted=False, attachment=None):
                 RegexPredicate(name='Save.*', roleName='push button'))
         try:
             # try child button first
-            attachment_save.children[1].doActionNamed('press')
+            child = attachment_save.children[1]
+            if 'click' in child.actions:
+                child.doActionNamed('click')
+            else:
+                child.doActionNamed('press')
         except IndexError:
             # otherwise press main button to open the menu
             attachment_save.doActionNamed('press')
