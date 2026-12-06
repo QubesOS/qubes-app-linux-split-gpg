@@ -36,10 +36,11 @@ defaultCutoffCount = 10
 
 if not dogtail_1x:
     config.action_delay = 0.5
-    config.search_cut_off_limit = defaultCutoffCount
+    search_cutoff_attr = "search_cut_off_limit"
 else:
     config.actionDelay = 0.5
-    config.searchCutoffCount = defaultCutoffCount
+    search_cutoff_attr = "searchCutoffCount"
+setattr(config, search_cutoff_attr, defaultCutoffCount)
 
 
 def run(cmd):
@@ -50,7 +51,9 @@ def run(cmd):
 
 
 def get_app():
+    setattr(config, search_cutoff_attr, 30)
     app = tree.root.application('org.gnome.Evolution')
+    setattr(config, search_cutoff_attr, defaultCutoffCount)
     return app
 
 def open_preferences(app):
