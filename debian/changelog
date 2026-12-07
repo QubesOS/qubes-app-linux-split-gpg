@@ -1,3 +1,11 @@
+qubes-gpg-split (2.0.89-1) unstable; urgency=medium
+
+  * tests: adjust save action name in Thunderbird
+  * tests: restore waiting longer for Evolution
+  * ci: drop R4.2
+
+ -- Marek Marczykowski-Górecki <marmarek@invisiblethingslab.com>  Mon, 07 Dec 2026 11:40:31 +0100
+
 qubes-gpg-split (2.0.88-1) unstable; urgency=medium
 
   [ Simon Gaiser ]
