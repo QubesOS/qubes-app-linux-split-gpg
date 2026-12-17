@@ -593,6 +593,56 @@ Expire-Date: 0
         )
         assert p.wait() == 1, "wrong exit code"
 
+    def backend_trust(self):
+        """Fingerprint of user2@localhost in the backend, and the validity
+        and ownertrust the backend has for it"""
+        cmd = "gpg2 --with-colons -k user2@localhost"
+        p = self.backend.run(cmd, passio_popen=True, passio_stderr=True)
+        stdout, stderr = p.communicate()
+        self.assertEqual(
+            p.returncode, 0, "{} failed: {}".format(cmd, stderr.decode())
+        )
+        records = [line.split(":") for line in stdout.decode().splitlines()]
+        pub = next(r for r in records if r[0] == "pub")
+        fpr = next(r for r in records if r[0] == "fpr")
+        return fpr[9], (pub[1], pub[8])
+
+    def test_090_trusted_key(self):
+        """A client must not be able to make the backend trust a key"""
+        # see comment in setUp()
+        gpg_time_opts = f"--faked-system-time {int(time.time()) - 600}!"
+        cmd = (
+            f"gpg2 --batch {gpg_time_opts} "
+            "--pinentry-mode loopback --passphrase '' "
+            "--quick-gen-key 'Qubes test2 <user2@localhost>' "
+            "default default never && gpg2 -a --export user2@localhost"
+        )
+        p = self.frontend.run(cmd, passio_popen=True, passio_stderr=True)
+        pubkey, stderr = p.communicate()
+        self.assertEqual(
+            p.returncode, 0, "{} failed: {}".format(cmd, stderr.decode())
+        )
+        p = self.backend.run(
+            "gpg2 --import", passio_popen=True, passio_stderr=True
+        )
+        _, stderr = p.communicate(pubkey)
+        self.assertEqual(p.returncode, 0, "import failed: " + stderr.decode())
+        fingerprint, trust = self.backend_trust()
+        self.assertNotIn("u", trust, "the backend already trusts the key")
+
+        cmd = "QUBES_GPG_DOMAIN={} qubes-gpg-client --trusted-key {} -k".format(
+            self.backend.name, fingerprint
+        )
+        p = self.frontend.run(cmd, passio_popen=True, passio_stderr=True)
+        _, stderr = p.communicate()
+        self.assertEqual(
+            self.backend_trust()[1], trust, "the backend trusts the key"
+        )
+        self.assertNotEqual(
+            p.returncode, 0, "{} succeeded unexpectedly".format(cmd)
+        )
+        self.assertIn("Forbidden option: --trusted-key", stderr.decode())
+
     # TODO:
     #  - encrypt/decrypt
     #  - large file (bigger than pipe/qrexec buffers)

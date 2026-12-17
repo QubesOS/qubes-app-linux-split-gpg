@@ -206,7 +206,6 @@ static const int gpg_allowed_options[] = {
     opt_store,
     opt_throw_keyids,
     opt_trust_model,
-    opt_trusted_key,
     opt_try_all_secrets,
     opt_try_secret_key,
     opt_unwrap,
